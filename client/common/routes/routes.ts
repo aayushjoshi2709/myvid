@@ -4,9 +4,9 @@ export const Routes = {
             PRESIGNED_URL: "/api/video/v1/storage/presignedUrl"
         },
         comment:{
-            GET_ALL:"/api/comment/v1/%s/comment",
-            GET_ALL_CHILD:"/api/comment/v1/%s/comment?parentCommentId=%s",
-            ADD: "/api/comment/v1/%s/comment"
+            GET_ALL:"/api/comment/v1/comment",
+            GET_ALL_CHILD:"/api/comment/v1/comment",
+            ADD: "/api/comment/v1/comment"
         },
         video:{
             ADD: "/api/video/v1/video",

@@ -9,6 +9,9 @@ import com.github.aayushjoshi2709.commentservice.mapper.GetCommentMapper;
 import com.github.aayushjoshi2709.commentservice.repository.CommentRepository;
 import com.github.aayushjoshi2709.commentservice.service.CommentService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,8 +34,12 @@ public class CommentServiceImpl implements CommentService {
         return getCommentMapper.toDto(comment);
     }
 
-    public List<GetCommentDto> findAll(){
-        return this.commentRepository.findAll().stream().map(getCommentMapper::toDto).toList();
+    public Page<GetCommentDto> findAll(UUID videoId, UUID parentCommentId, Integer offset, Integer limit){
+
+        return this.commentRepository.findAllByVideoIdAndParentCommentId(videoId, parentCommentId, PageRequest.of(
+                offset,
+                limit)
+        ).map(comment -> getCommentMapper.toDto(comment));
     }
 
     public GetCommentDto create(CreateCommentDto createCommentDto) {

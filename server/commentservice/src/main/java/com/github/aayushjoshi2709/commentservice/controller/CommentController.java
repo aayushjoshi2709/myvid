@@ -6,6 +6,7 @@ import com.github.aayushjoshi2709.commentservice.dto.UpdateCommentDto;
 import com.github.aayushjoshi2709.commentservice.service.CommentService;
 import com.github.aayushjoshi2709.commentservice.service.impl.CommentServiceImpl;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,8 +24,18 @@ public class CommentController {
     }
 
     @GetMapping
-    public ResponseEntity<List<GetCommentDto>> getAllComments(@RequestParam(required = false) UUID id){
-        return ResponseEntity.ok(this.commentService.findAll());
+    public ResponseEntity<Page<GetCommentDto>> getAllComments(
+            @RequestParam(required = false) UUID videoId,
+            @RequestParam(required = false) UUID parentCommentId,
+            @RequestParam(required = false) Integer offset,
+            @RequestParam(required = false) Integer limit
+    ){
+        return ResponseEntity.ok(this.commentService.findAll(
+                videoId,
+                parentCommentId,
+                offset,
+                limit
+        ));
     }
 
     @PostMapping
