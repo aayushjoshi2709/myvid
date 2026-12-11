@@ -1,7 +1,7 @@
 package com.github.aayushjoshi2709.gateway.configuration;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.github.aayushjoshi2709.gateway.entity.enums.HttpMethod;
 import io.r2dbc.postgresql.codec.Json;
 import org.jspecify.annotations.NullMarked;

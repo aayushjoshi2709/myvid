@@ -3,8 +3,8 @@ package com.github.aayushjoshi2709.myvid.encodingservice.service.impl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.github.aayushjoshi2709.myvid.encodingservice.dto.PublishVideoDto;
 import com.github.aayushjoshi2709.myvid.encodingservice.dto.enums.VideoStatus;
 import com.github.aayushjoshi2709.myvid.encodingservice.service.PubSubService;
@@ -120,7 +120,7 @@ public class VideoEncodingServiceImpl implements VideoEncodingService {
     public void publishEncodedVideoEvent(PublishVideoDto videoDetails) {
         try {
             this.pubSubService.sendMessage(objectMapper.writeValueAsString(videoDetails));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.error("Failed to publish encoded vedio processed event for id:{} \n error:{}", videoDetails.getId(),
                     e);
             e.printStackTrace();
@@ -162,7 +162,7 @@ public class VideoEncodingServiceImpl implements VideoEncodingService {
                 this.encodeVideo(videoDetails);
                 log.info("Going to delete vedio processing event with data: ", videoDetails);
                 this.pubSubService.deleteMessage(message);
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 log.error("Failed to decode json payload inside process encoding vedio for messageId: {} {}",
                         message.messageId(), e);
             } catch (Exception e) {

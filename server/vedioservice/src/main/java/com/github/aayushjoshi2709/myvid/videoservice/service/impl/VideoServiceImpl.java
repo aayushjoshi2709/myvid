@@ -18,8 +18,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.github.aayushjoshi2709.myvid.videoservice.dto.video.CreateVideoDto;
 import com.github.aayushjoshi2709.myvid.videoservice.dto.video.GetVideoDto;
 import com.github.aayushjoshi2709.myvid.videoservice.dto.video.PublishVideoDto;
@@ -87,7 +87,7 @@ public class VideoServiceImpl implements VideoService {
     public void publishVideoForProcessing(PublishVideoDto videoDto) {
         try {
             this.pubSubService.sendMessage(objectMapper.writeValueAsString(videoDto));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.error("An error occurred while processing video: {}", Arrays.toString(e.getStackTrace()));
         }
     }
@@ -176,7 +176,7 @@ public class VideoServiceImpl implements VideoService {
                 this.updateById(null, videoDetails.getId(), updateVideoDto, false, false);
                 log.info("Going to delete video processed event with data: {}", videoDetails);
                 this.pubSubService.deleteMessage(message);
-            } catch (JsonProcessingException | ResponseStatusException e) {
+            } catch (JacksonException | ResponseStatusException e) {
                 log.error("Failed to decode json payload inside process encoding video for messageId: {}",
                         message.messageId(), e);
             }
